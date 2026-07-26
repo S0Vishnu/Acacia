@@ -1,0 +1,298 @@
+export const navigationContent = {
+    logoText: "Acacia",
+    links: [
+        { label: "Our Works", href: "#works" },
+        { label: "Pricing", href: "#pricing" }
+    ],
+    buttons: {
+        login: { label: "Login", href: "#login" },
+        talk: { label: "Talk to us", href: "#talk" }
+    }
+};
+
+export const heroContent = {
+    title: "The problem isn't your product. It's how users experience it.",
+    subtitle: "A design partner for SaaS teams, bringing clarity and consistency so products are easier to Understand, Adopt, and Scale.",
+    ctaButton: { label: "Book a Call", href: "#talk" }
+};
+
+export const hiddenProblemContent = {
+    subheading: "The Hidden Problem",
+    heading: "Where SaaS products start to break down",
+    description: "The patterns we see across SaaS teams when product and communication stop aligning",
+    cards: [
+        {
+            tag: "Clarity Problem",
+            title: "Users don't get the product",
+            description: "Onboarding doesn't land, features need explaining, and users hesitate before taking action.",
+            imageName: "img-1.png"
+        },
+        {
+            tag: "Consistency Problem",
+            title: "Everything feels Disconnected",
+            description: "Product, marketing, and communication don't align, and each touchpoint tells a different story.",
+            imageName: "img-2.png"
+        },
+        {
+            tag: "Structural Problem",
+            title: "Design slows the Team down",
+            description: "Teams revisit the same decisions, redesign the same flows, and struggle to move forward.",
+            imageName: "img-3.png"
+        }
+    ]
+};
+
+export const whatWeDoContent = {
+    subheading: "What We Do",
+    heading: "Acacia Works Inside SaaS Teams, Bringing Structure To Design Decisions",
+    steps: [
+        {
+            number: "01",
+            title: "Make the product easier to understand",
+            description: "We audit the user flow to remove friction and expose the core utility of your software instantly.",
+            iconName: "1.svg"
+        },
+        {
+            number: "02",
+            title: "Align Product and Communication",
+            description: "The way you sell it should match the way it feels to use it. We bridge the gap between marketing and UI.",
+            iconName: "2.svg"
+        },
+        {
+            number: "03",
+            title: "Bring Structure to Design Decisions",
+            description: "Stop debating hex codes. We implement systems that make future design choices automatic and scalable.",
+            iconName: "3.svg"
+        }
+    ]
+};
+
+export const whereWeFitInContent = {
+    subheading: "Where We Fit In",
+    heading: "Does Acacia fit inside your team?",
+    description: "We are not a generalist agency. We are a specialist partner for SaaS founders and product leads who value precision.",
+    matchScore: {
+        score: "3/5",
+        label: "strong match for growing brands"
+    },
+    checklist: [
+        "Your team is designing, but decisions don't hold up over time",
+        "Product and communication don't come together",
+        "You keep revisiting the same decisions and reworking the same flows",
+        "You need a design partner who can take responsibility, not just execute",
+        "You're fixing the same UI problems every three months because the original logic was thin."
+    ]
+};
+
+export const whatWeWorkOnContent = {
+    subheading: "What We Work On",
+    heading: "Understand how Acacia approaches and executes every project",
+    cards: [
+        {
+            title: "Define how the product works",
+            description: "We structure flows and interactions so the product behaves clearly and scales without creating confusion.",
+            imageName: "img-3.png"
+        },
+        {
+            title: "Make product easy to understand",
+            description: "We design onboarding and features so users know what to do and why it matters, without constant explanation.",
+            imageName: "img-4.png"
+        },
+        {
+            title: "Align product explanation",
+            description: "We align product, messaging, and key touchpoints to reflect one direction and tell a consistent story.",
+            imageName: "img-5.png"
+        },
+        {
+            title: "Shape Product GTM",
+            description: "We shape launches, campaigns, and rollouts so what reaches users is clear, consistent, and aligned with the product.",
+            imageName: "img-6.png"
+        }
+    ]
+};
+
+export const processContent = {
+    subheading: "How Acacia Works",
+    heading: "Each request has a defined route before it is marked done",
+    description: "Our process is linear, disciplined, and optimized for clarity.",
+    steps: [
+        {
+            title: "Audit & Flow Design",
+            description: "We map out user journeys and define details before touching high-fidelity designs."
+        },
+        {
+            title: "High-Fidelity Interface",
+            description: "We craft custom, premium visual systems directly tailored to your product logic."
+        },
+        {
+            title: "Developer Handoff Specs",
+            description: "We deliver organized Figma styles, tokens, and direct developer handoff support."
+        }
+    ]
+};
+
+export const ourWorksContent = {
+    subheading: "Our Works",
+    heading: "See how SaaS teams partner with Acacia.",
+    description: "Our expertise spans the entire product lifecycle, from initial strategy to high-fidelity execution.",
+    projects: [
+        {
+            subtitle: "BRAND IDENTITY & UI/UX DESIGN",
+            title: "Aura Finance - Brand Identity",
+            tag: "NOV 2024",
+            imageName: "img.png"
+        },
+        {
+            subtitle: "UI/UX DESIGN & STRATEGY",
+            title: "Peasy Studio - Onboarding Flow",
+            tag: "DEC 2024",
+            imageName: "01.png"
+        }
+    ]
+};
+
+export const fitContent = {
+    subheading: "Not a Fit",
+    heading: "Acacia may not be a fit if...",
+    items: [
+        {
+            title: "You want unlimited volume over quality",
+            description: "We don't churn out low-level tasks. We focus on structural impact."
+        },
+        {
+            title: "No involvement in direction",
+            description: "We need a partner who cares about the 'Why' and provides thoughtful feedback."
+        },
+        {
+            title: "Short-term hacks vs long-term systems",
+            description: "Our work is about building foundations, not just putting out fires."
+        }
+    ],
+    engagementBox: {
+        subheading: "SPECIALIZED ENGAGEMENT",
+        title: "Introducing Raise",
+        subtitle: "For high-stakes product launches and fundraising milestones.",
+        description: "A tactical design partner for SaaS teams preparing for critical growth. We translate complex product roadmaps into compelling visual narratives that win over investors and users alike.",
+        points: [
+            { title: "Product Narratives", desc: "Strategy-led visual storytelling." },
+            { title: "Pitch Decks", desc: "High-fidelity investor presentations." },
+            { title: "Investor Communication", desc: "Compelling design that secures trust." }
+        ],
+        buttonText: "Book a Call Now"
+    }
+};
+
+export const pricingContent = {
+    subheading: "Pricing",
+    heading: "We work on a retainer model with a clearly defined scope and pace, keeping work focused, prioritised, and moving forward consistently.",
+    notice: "All plans include product design, product communication and go-to-market assets",
+    tiers: [
+        {
+            name: "Essential",
+            price: "$4.5k",
+            period: "/month",
+            desc: "Early-stage SaaS teams focused on clarity and structure",
+            features: [
+                "1 Active Workstream",
+                "48-72h Turnaround",
+                "Short-form only",
+                "Clarity, structure, consistent progress"
+            ],
+            buttonText: "Select Plan"
+        },
+        {
+            name: "Growth",
+            price: "$7.5k",
+            period: "/month",
+            desc: "Scaling SaaS teams with increasing demand for speed and parallel execution",
+            features: [
+                "2 Active Workstreams",
+                "24-48h Turnaround",
+                "Expanded short-form (still capped)",
+                "Faster execution and parallel progress"
+            ],
+            buttonText: "Select Plan",
+            isFeatured: true
+        },
+        {
+            name: "Enterprise",
+            price: "Contact us",
+            period: "",
+            desc: "Enterprise-grade security and scalability",
+            features: [
+                "Custom Workstreams",
+                "Dedicated Design Partner",
+                "Full-stack alignment",
+                "Immediate response SLA"
+            ],
+            buttonText: "Contact us"
+        }
+    ]
+};
+
+export const whatToExpectContent = {
+    title: "What to Expect",
+    items: [
+        { number: "1", title: "Direct Slack Access", desc: "Ping us anytime in your dedicated channel. No middle managers or gatekeepers." },
+        { number: "2", title: "Daily Sync & Standups", desc: "Get progress reports and roadmap updates every 24 hours to stay aligned." },
+        { number: "3", title: "Figma File Ownership", desc: "All files belong to you. Track our work live inside Figma files at any time." },
+        { number: "4", title: "Design System Integration", desc: "We deploy scalable component libraries synced directly to code standards." },
+        { number: "5", title: "Flexible Scaling", desc: "Scale active workstreams up or down as your fundraising or rollout shifts." },
+        { number: "6", title: "Continuous Iteration", desc: "We iterate on metrics, user signups, and conversion flows continuously." }
+    ]
+};
+
+export const insightsContent = {
+    subheading: "Knowledge",
+    heading: "Insights on Product Clarity",
+    description: "Philosophy, principles, and technical advice on building cohesive SaaS products.",
+    articles: [
+        {
+            category: "PRODUCT",
+            title: "Scaling Design Without Losing Soul",
+            link: "#"
+        },
+        {
+            category: "DESIGN SYSTEMS",
+            title: "Why Your Marketing and Product Don't Speak the Same Language",
+            link: "#"
+        },
+        {
+            category: "STRATEGY",
+            title: "The Hidden Cost of Feature Bloat",
+            link: "#"
+        }
+    ]
+};
+
+export const footerContent = {
+    cta: {
+        heading: "Partner with Acacia for clear and consistent design execution.",
+        description: "We work with a limited number of teams at a time to maintain quality and focus. Tell us about your product and current challenges, and we'll assess if there is a strong fit and take it further.",
+        notice: "Many teams reach out each week - we prioritise those with strong alignment.",
+        buttonText: "Book Your Call"
+    },
+    logoText: "Acacia",
+    desc: "A design partner for SaaS teams, bringing clarity and consistency so products are easier to understand, adopt, and scale.",
+    navCol1: {
+        title: "Navigation",
+        links: [
+            { label: "Our Works", href: "#works" },
+            { label: "Pricing", href: "#pricing" },
+            { label: "Raise Sprint", href: "#raise" },
+            { label: "Process", href: "#process" }
+        ]
+    },
+    navCol2: {
+        title: "Contact",
+        desc: "We work with a limited number of teams at a time to maintain quality and focus.",
+        email: "hello@acacia.io"
+    },
+    location: {
+        title: "Location",
+        text: "Coimbatore, Tamilnadu, India"
+    },
+    copyright: "© 2026 Acacia. All rights reserved.",
+    terms: "Terms of Service",
+    privacy: "Privacy Policy"
+};
