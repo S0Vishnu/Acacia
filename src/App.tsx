@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   navigationContent,
   heroContent,
@@ -13,7 +13,8 @@ import {
   whatToExpectContent,
   specializedEngagementContent,
   insightsContent,
-  footerContent
+  footerContent,
+  worksPageContent
 } from './contents';
 
 // Import icons
@@ -52,6 +53,28 @@ import imgPortfolio2 from './assets/images/01.png';
 function App() {
   const [checkedItems, setCheckedItems] = useState<boolean[]>([true, true, true, false, false]);
   const [activeProjectIdx, setActiveProjectIdx] = useState(0);
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const [selectedCategory, setSelectedCategory] = useState("All Works");
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    // If we route to landing page and there is a hash, scroll to the respective element
+    if (currentPath === '/' && window.location.hash) {
+      setTimeout(() => {
+        const element = document.getElementById(window.location.hash.substring(1));
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    }
+  }, [currentPath]);
 
   const nextProject = () => {
     setActiveProjectIdx((prev) => (prev + 1) % ourWorksContent.projects.length);
@@ -135,6 +158,143 @@ function App() {
     }
   };
 
+  const filteredProjects = selectedCategory === 'All Works'
+    ? worksPageContent.projects
+    : worksPageContent.projects.filter(project => project.category === selectedCategory);
+
+  const handleNavLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href === '/works') {
+      e.preventDefault();
+      window.history.pushState({}, '', '/works');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    } else if (href.startsWith('#')) {
+      if (currentPath !== '/') {
+        e.preventDefault();
+        window.history.pushState({}, '', '/' + href);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      } else {
+        e.preventDefault();
+        window.location.hash = href;
+        const el = document.getElementById(href.substring(1));
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
+  if (currentPath === '/works') {
+    return (
+      <div className="works-page">
+        {/* Background glow filters */}
+        <div className="glow-bg-1" />
+        <div className="glow-bg-2" />
+        <div className="glow-bg-3" />
+
+        {/* Header */}
+        <header className="header-wrapper">
+          <div className="header-container">
+            <div
+              className="logo"
+              onClick={() => {
+                window.history.pushState({}, '', '/');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              style={{ cursor: 'pointer' }}
+            >
+              <img src={logoIcon} alt="Acacia Logo" className="logo-img" />
+            </div>
+
+            <div className="header-action">
+              <nav className="nav-links">
+                {navigationContent.links.map((link, idx) => {
+                  const isActive = (link.href === '/works' && currentPath === '/works') ||
+                    (link.href === '#pricing' && window.location.hash === '#pricing');
+                  return (
+                    <a
+                      key={idx}
+                      href={link.href}
+                      className={`nav-link ${isActive ? 'active' : ''}`}
+                      onClick={(e) => handleNavLinkClick(e, link.href)}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                })}
+              </nav>
+
+              <div className="action-buttons">
+                <a href={navigationContent.buttons.login.href}>
+                  <button className="btn-login">
+                    {navigationContent.buttons.login.label}
+                  </button>
+                </a>
+                <a href={navigationContent.buttons.talk.href}>
+                  <button className="btn-talk">
+                    {navigationContent.buttons.talk.label}
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Works Hero */}
+        <section className="section works-hero-section">
+          <span className="works-hero-tag">{worksPageContent.subheading}</span>
+          <h1 className="works-hero-title">{worksPageContent.heading}</h1>
+          <p className="works-hero-desc">{worksPageContent.description}</p>
+
+          {/* Metrics grid */}
+          <div className="works-metrics-grid">
+            {worksPageContent.metrics.map((metric, idx) => (
+              <div className="works-metric-card" key={idx}>
+                <span className="works-metric-val">{metric.value}</span>
+                <span className="works-metric-label">{metric.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Category Filter Tabs */}
+          <div className="works-filter-bar">
+            {worksPageContent.categories.map((category, idx) => (
+              <button
+                key={idx}
+                className={`works-filter-tab ${selectedCategory === category ? 'active' : ''}`}
+                onClick={() => setSelectedCategory(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          {/* Projects Grid */}
+          <div className="works-projects-grid">
+            {filteredProjects.map((project, idx) => (
+              <div className="works-project-card" key={idx}>
+                <div
+                  className="works-project-image"
+                  style={{ backgroundImage: `url(${getPortfolioImage(project.imageName)})` }}
+                />
+                <div className="works-project-info">
+                  <span className="works-project-category">{project.category}</span>
+                  <h3 className="works-project-title">{project.title}</h3>
+                  <p className="works-project-desc">{project.description}</p>
+                  <div className="works-project-tags">
+                    {project.tags.map((tag, tagIdx) => (
+                      <span className="works-project-tag" key={tagIdx}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Reused Footer Section */}
+        <CommonFooter />
+      </div>
+    );
+  }
+
   return (
     <div className="landing-page">
       {/* Background glow filters */}
@@ -145,17 +305,33 @@ function App() {
       {/* Header */}
       <header className="header-wrapper">
         <div className="header-container">
-          <div className="logo">
+          <div
+            className="logo"
+            onClick={() => {
+              window.history.pushState({}, '', '/');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            }}
+            style={{ cursor: 'pointer' }}
+          >
             <img src={logoIcon} alt="Acacia Logo" className="logo-img" />
           </div>
 
           <div className="header-action">
             <nav className="nav-links">
-              {navigationContent.links.map((link, idx) => (
-                <a key={idx} href={link.href} className="nav-link">
-                  {link.label}
-                </a>
-              ))}
+              {navigationContent.links.map((link, idx) => {
+                const isActive = (link.href === '/works' && currentPath === '/works') ||
+                  (link.href === '#pricing' && currentPath === '/' && window.location.hash === '#pricing');
+                return (
+                  <a
+                    key={idx}
+                    href={link.href}
+                    className={`nav-link ${isActive ? 'active' : ''}`}
+                    onClick={(e) => handleNavLinkClick(e, link.href)}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </nav>
 
             <div className="action-buttons">
@@ -394,21 +570,25 @@ function App() {
             <span className="portfolio-info-subheading">{ourWorksContent.subheading}</span>
             <h2 className="portfolio-info-title">{ourWorksContent.heading}</h2>
             <p className="portfolio-info-desc">{ourWorksContent.description}</p>
-            
+
             <div className="portfolio-arrows">
               <button className="portfolio-arrow-btn prev" onClick={prevProject} aria-label="Previous Project">
                 <svg width="17" height="29" viewBox="0 0 17 29" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.5 2.5L2.5 14.5L14.5 26.5" stroke="#35EBAF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M14.5 2.5L2.5 14.5L14.5 26.5" stroke="#35EBAF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
               <button className="portfolio-arrow-btn next" onClick={nextProject} aria-label="Next Project">
                 <svg width="17" height="29" viewBox="0 0 17 29" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M2.5 2.5L14.5 14.5L2.5 26.5" stroke="#38CBFB" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2.5 2.5L14.5 14.5L2.5 26.5" stroke="#38CBFB" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
             </div>
-            
-            <a href="#portfolio" className="portfolio-view-all-link">
+
+            <a
+              href="/works"
+              className="portfolio-view-all-link"
+              onClick={(e) => handleNavLinkClick(e, '/works')}
+            >
               View Full Portfolio
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#35EDAD" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
@@ -423,16 +603,16 @@ function App() {
                 // Calculate position relative to active idx
                 const totalProjects = ourWorksContent.projects.length;
                 const relativeIdx = (idx - activeProjectIdx + totalProjects) % totalProjects;
-                
+
                 let cardClass = "portfolio-deck-card";
                 if (relativeIdx === 0) cardClass += " active";
                 else if (relativeIdx === 1) cardClass += " next-1";
                 else if (relativeIdx === 2) cardClass += " next-2";
                 else cardClass += " hidden";
-                
+
                 return (
                   <div className={cardClass} key={idx} style={{ zIndex: totalProjects - relativeIdx }}>
-                    <div 
+                    <div
                       className="portfolio-deck-image"
                       style={{ backgroundImage: `url(${getPortfolioImage(project.imageName)})` }}
                     />
@@ -454,9 +634,9 @@ function App() {
 
             <div className="portfolio-dots">
               {ourWorksContent.projects.map((_, idx) => (
-                <button 
-                  className={`portfolio-dot ${idx === activeProjectIdx ? 'active' : ''}`} 
-                  key={idx} 
+                <button
+                  className={`portfolio-dot ${idx === activeProjectIdx ? 'active' : ''}`}
+                  key={idx}
                   onClick={() => setActiveProjectIdx(idx)}
                   aria-label={`Go to slide ${idx + 1}`}
                 />
@@ -625,6 +805,15 @@ function App() {
         </div>
       </section>
 
+      {/* Reused Footer Section */}
+      <CommonFooter />
+    </div>
+  );
+}
+
+function CommonFooter() {
+  return (
+    <>
       {/* Section 12: Footer Call to Action */}
       <div className="footer-cta-card">
         <h2 className="footer-cta-title">{footerContent.cta.heading}</h2>
@@ -642,13 +831,13 @@ function App() {
           <p className="footer-brand-desc">{footerContent.desc}</p>
           <div className="footer-socials">
             <a href="#" className="footer-social-btn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v1a7 7 0 0 1-14 0v-1" /><line x1="12" y1="19" x2="12" y2="23" /></svg>
             </a>
             <a href="#" className="footer-social-btn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" /></svg>
             </a>
             <a href="#" className="footer-social-btn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
             </a>
           </div>
         </div>
@@ -700,7 +889,7 @@ function App() {
           <a href="#" className="footer-link">{footerContent.terms}</a>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 

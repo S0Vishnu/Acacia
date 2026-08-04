@@ -1,7 +1,7 @@
 export const navigationContent = {
     logoText: "Acacia",
     links: [
-        { label: "Our Works", href: "#works" },
+        { label: "Our Works", href: "/works" },
         { label: "Pricing", href: "#pricing" }
     ],
     buttons: {
@@ -345,4 +345,60 @@ export const footerContent = {
     copyright: "© 2026 Acacia",
     terms: "Terms of Service",
     privacy: "Privacy Policy"
+};
+
+export const worksPageContent = {
+    subheading: "OUR WORKS",
+    heading: "Design work that made SaaS products easier to understand",
+    description: "A selection of engagements where Acacia brought structure, clarity, and consistency to product and communication.",
+    metrics: [
+        { value: "32+", label: "Products shipped" },
+        { value: "4.9/5", label: "Client satisfaction" },
+        { value: "3x", label: "Faster decisions" },
+        { value: "18", label: "SaaS teams partnered" }
+    ],
+    categories: [
+        "All Works",
+        "Brand Identity",
+        "Graphic Design",
+        "UI/UX Design",
+        "Motion Graphics"
+    ],
+    projects: [
+        {
+            title: "Aura Finance — Brand Identity",
+            description: "Reworked a fragmented sign-up flow into a single guided path, cutting time-to-first-value from nine minutes to under two.",
+            category: "Brand Identity",
+            tags: ["Product Design", "Design System"],
+            imageName: "img.png"
+        },
+        {
+            title: "Peasy Studio — Onboarding Flow",
+            description: "Designed a clean, frictionless customer onboarding funnel that boosted retention rates by 35% in the first quarter.",
+            category: "UI/UX Design",
+            tags: ["UI/UX Design", "Strategy", "Product Design"],
+            imageName: "01.png"
+        },
+        {
+            title: "Acme Analytics — Marketing Assets",
+            description: "Created high-converting marketing graphic designs and visual assets for GTM campaigns.",
+            category: "Graphic Design",
+            tags: ["Graphic Design", "GTM Assets"],
+            imageName: "img.png"
+        },
+        {
+            title: "Zenith Motion — Promo Graphics",
+            description: "Created engaging motion graphics for high-impact GTM promotional assets.",
+            category: "Motion Graphics",
+            tags: ["Motion Graphics", "Promo"],
+            imageName: "01.png"
+        },
+        {
+            title: "Hyper Loop — Brand Redesign",
+            description: "Rebranded a high-performance database product to explain complex tech specs with simple design elements.",
+            category: "Brand Identity",
+            tags: ["Brand Identity", "UI/UX Design"],
+            imageName: "img.png"
+        }
+    ]
 };
