@@ -137,16 +137,22 @@ export const ourWorksContent = {
     description: "Our expertise spans the entire product lifecycle, from initial strategy to high-fidelity execution.",
     projects: [
         {
-            subtitle: "BRAND IDENTITY & UI/UX DESIGN",
-            title: "Aura Finance - Brand Identity",
-            tag: "NOV 2024",
-            imageName: "img.png"
+            title: "Aura Finance — Brand Identity",
+            date: "NOV 2024",
+            imageName: "img.png",
+            tags: ["BRAND IDENTITY", "UI/UX DESIGN", "DESIGN STRATEGY"]
         },
         {
-            subtitle: "UI/UX DESIGN & STRATEGY",
-            title: "Peasy Studio - Onboarding Flow",
-            tag: "DEC 2024",
-            imageName: "01.png"
+            title: "Peasy Studio — Onboarding Flow",
+            date: "DEC 2024",
+            imageName: "01.png",
+            tags: ["UI/UX DESIGN", "STRATEGY", "PRODUCT DESIGN"]
+        },
+        {
+            title: "Acacia Launch — Sprint System",
+            date: "JAN 2025",
+            imageName: "img.png",
+            tags: ["UI/UX DESIGN", "MOTION", "GTM ASSETS"]
         }
     ]
 };
@@ -169,22 +175,16 @@ export const fitContent = {
         }
     ],
     engagementBox: {
-        subheading: "SPECIALIZED ENGAGEMENT",
-        title: "Introducing Raise",
-        subtitle: "For high-stakes product launches and fundraising milestones.",
-        description: "A tactical design partner for SaaS teams preparing for critical growth. We translate complex product roadmaps into compelling visual narratives that win over investors and users alike.",
-        points: [
-            { title: "Product Narratives", desc: "Strategy-led visual storytelling." },
-            { title: "Pitch Decks", desc: "High-fidelity investor presentations." },
-            { title: "Investor Communication", desc: "Compelling design that secures trust." }
-        ],
+        title: "Looking for a Launch?",
+        description: "For teams gearing up for a major release or rebranding, our 'Raise' engagement is a 6-week intensive sprint designed to prepare you for the spotlight.",
         buttonText: "Book a Call Now"
     }
 };
 
 export const pricingContent = {
     subheading: "Pricing",
-    heading: "We work on a retainer model with a clearly defined scope and pace, keeping work focused, prioritised, and moving forward consistently.",
+    heading: "Clear pricing, structured engagement.",
+    description: "We work on a retainer model with a clearly defined scope and pace, keeping work focused, prioritised, and moving forward consistently.",
     notice: "All plans include product design, product communication and go-to-market assets",
     tiers: [
         {
@@ -233,12 +233,52 @@ export const pricingContent = {
 export const whatToExpectContent = {
     title: "What to Expect",
     items: [
-        { number: "1", title: "Direct Slack Access", desc: "Ping us anytime in your dedicated channel. No middle managers or gatekeepers." },
-        { number: "2", title: "Daily Sync & Standups", desc: "Get progress reports and roadmap updates every 24 hours to stay aligned." },
-        { number: "3", title: "Figma File Ownership", desc: "All files belong to you. Track our work live inside Figma files at any time." },
-        { number: "4", title: "Design System Integration", desc: "We deploy scalable component libraries synced directly to code standards." },
-        { number: "5", title: "Flexible Scaling", desc: "Scale active workstreams up or down as your fundraising or rollout shifts." },
-        { number: "6", title: "Continuous Iteration", desc: "We iterate on metrics, user signups, and conversion flows continuously." }
+        {
+            title: "Leadership Oversight",
+            desc: "Creative Director involvement is standard across all engagements to ensure architectural quality."
+        },
+        {
+            title: "Workstream Focus",
+            desc: "Parallel work across product, motion, and GTM is limited to ensure depth of thought over surface-level output."
+        },
+        {
+            title: "Complex Assets",
+            desc: "Long-form or complex motion projects require deep technical focus and are scoped separately from regular workstreams."
+        },
+        {
+            title: "Variable Turnaround",
+            desc: "Turnaround varies based on scope — more complex architectural work naturally requires more rigorous refinement cycles."
+        },
+        {
+            title: "Radical Visibility",
+            desc: "Progress is updated regularly via Slack and our portal, with clear visibility on what's currently being executed."
+        },
+        {
+            title: "Priority Sequencing",
+            desc: "Work is prioritised within active workstreams — parallel execution is limited by design to maintain momentum and clarity."
+        }
+    ]
+};
+
+export const specializedEngagementContent = {
+    tag: "SPECIALIZED ENGAGEMENT",
+    heading: "Introducing Raise",
+    subheading: "For high-stakes product launches and fundraising milestones.",
+    description: "A tactical design partner for SaaS teams preparing for critical growth. We translate complex product roadmaps into compelling visual narratives that win over investors and users alike.",
+    buttonText: "Explore Raise Details",
+    items: [
+        {
+            title: "Product Narratives",
+            desc: "Strategy-led visual storytelling."
+        },
+        {
+            title: "Pitch Decks",
+            desc: "High-fidelity investor presentations."
+        },
+        {
+            title: "Investor Communication",
+            desc: "Consistent, professional touchpoints."
+        }
     ]
 };
 
@@ -248,18 +288,21 @@ export const insightsContent = {
     description: "Philosophy, principles, and technical advice on building cohesive SaaS products.",
     articles: [
         {
-            category: "PRODUCT",
-            title: "Scaling Design Without Losing Soul",
+            category: "STRATEGY",
+            title: "The Hidden Cost of Feature Bloat",
+            desc: "How adding \"just one more thing\" can erode your product's core value proposition and confuse your most loyal users.",
             link: "#"
         },
         {
             category: "DESIGN SYSTEMS",
             title: "Why Your Marketing and Product Don't Speak the Same Language",
+            desc: "Bridging the gap between what sales promises and what the product actually delivers through structural alignment.",
             link: "#"
         },
         {
-            category: "STRATEGY",
-            title: "The Hidden Cost of Feature Bloat",
+            category: "PRODUCT",
+            title: "Scaling Design Without Losing Soul",
+            desc: "Maintaining architectural integrity and creative spark while your team grows from 5 to 50 engineers.",
             link: "#"
         }
     ]
@@ -269,30 +312,37 @@ export const footerContent = {
     cta: {
         heading: "Partner with Acacia for clear and consistent design execution.",
         description: "We work with a limited number of teams at a time to maintain quality and focus. Tell us about your product and current challenges, and we'll assess if there is a strong fit and take it further.",
-        notice: "Many teams reach out each week - we prioritise those with strong alignment.",
+        notice: "Many teams reach out each week — we prioritise those with strong alignment.",
         buttonText: "Book Your Call"
     },
     logoText: "Acacia",
-    desc: "A design partner for SaaS teams, bringing clarity and consistency so products are easier to understand, adopt, and scale.",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     navCol1: {
-        title: "Navigation",
+        title: "NAVIGATION 01",
         links: [
-            { label: "Our Works", href: "#works" },
-            { label: "Pricing", href: "#pricing" },
-            { label: "Raise Sprint", href: "#raise" },
-            { label: "Process", href: "#process" }
+            { label: "Sub-nav 01", href: "#" },
+            { label: "Sub-nav 02", href: "#" },
+            { label: "Sub-nav 03", href: "#" },
+            { label: "Sub-nav 04", href: "#" },
+            { label: "Sub-nav 05", href: "#" }
         ]
     },
     navCol2: {
-        title: "Contact",
+        title: "NAVIGATION 02",
+        links: [
+            { label: "Sub-nav 01", href: "#" },
+            { label: "Sub-nav 02", href: "#" },
+            { label: "Sub-nav 03", href: "#" },
+            { label: "Sub-nav 04", href: "#" }
+        ]
+    },
+    card: {
+        title: "Start a conversation",
         desc: "We work with a limited number of teams at a time to maintain quality and focus.",
-        email: "hello@acacia.io"
+        linkText: "Contact us",
+        linkHref: "#"
     },
-    location: {
-        title: "Location",
-        text: "Coimbatore, Tamilnadu, India"
-    },
-    copyright: "© 2026 Acacia. All rights reserved.",
+    copyright: "© 2026 Acacia",
     terms: "Terms of Service",
     privacy: "Privacy Policy"
 };

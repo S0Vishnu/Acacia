@@ -11,6 +11,7 @@ import {
   fitContent,
   pricingContent,
   whatToExpectContent,
+  specializedEngagementContent,
   insightsContent,
   footerContent
 } from './contents';
@@ -22,6 +23,15 @@ import penToolIcon from './assets/icons/Frame 6.png';
 import icon1 from './assets/icons/1.svg';
 import icon2 from './assets/icons/2.svg';
 import icon3 from './assets/icons/3.svg';
+import expectIcon1 from './assets/icons/expect-1.svg';
+import expectIcon2 from './assets/icons/expect-2.svg';
+import expectIcon3 from './assets/icons/expect-3.svg';
+import expectIcon4 from './assets/icons/expect-4.svg';
+import expectIcon5 from './assets/icons/expect-5.svg';
+import expectIcon6 from './assets/icons/expect-6.svg';
+import specializedIcon1 from './assets/icons/specialized-1.svg';
+import specializedIcon2 from './assets/icons/specialized-2.svg';
+import specializedIcon3 from './assets/icons/specialized-3.svg';
 
 // Import images
 import landing1 from './assets/images/landing-1.png';
@@ -41,6 +51,14 @@ import imgPortfolio2 from './assets/images/01.png';
 
 function App() {
   const [checkedItems, setCheckedItems] = useState<boolean[]>([true, true, true, false, false]);
+  const [activeProjectIdx, setActiveProjectIdx] = useState(0);
+
+  const nextProject = () => {
+    setActiveProjectIdx((prev) => (prev + 1) % ourWorksContent.projects.length);
+  };
+  const prevProject = () => {
+    setActiveProjectIdx((prev) => (prev - 1 + ourWorksContent.projects.length) % ourWorksContent.projects.length);
+  };
 
   const toggleCheckbox = (idx: number) => {
     const updated = [...checkedItems];
@@ -93,6 +111,26 @@ function App() {
     switch (name) {
       case 'img.png': return imgPortfolio1;
       case '01.png': return imgPortfolio2;
+      default: return '';
+    }
+  };
+
+  const getExpectIcon = (idx: number) => {
+    switch (idx) {
+      case 0: return expectIcon1;
+      case 1: return expectIcon2;
+      case 2: return expectIcon3;
+      case 3: return expectIcon4;
+      case 4: return expectIcon5;
+      case 5: return expectIcon6;
+    }
+  };
+
+  const getSpecializedIcon = (idx: number) => {
+    switch (idx) {
+      case 0: return specializedIcon1;
+      case 1: return specializedIcon2;
+      case 2: return specializedIcon3;
       default: return '';
     }
   };
@@ -336,6 +374,8 @@ function App() {
           <p className="section-desc">{processContent.description}</p>
         </div>
 
+        <div className="video-card-placeholder" />
+
         <div className="process-grid">
           {processContent.steps.map((step, idx) => (
             <div className="process-item" key={idx}>
@@ -349,27 +389,80 @@ function App() {
 
       {/* Section 7: Our Works */}
       <section className="section" id="works">
-        <div className="section-heading-row">
-          <div className="section-heading-col">
-            <span className="section-subheading">{ourWorksContent.subheading}</span>
-            <h2 className="section-title">{ourWorksContent.heading}</h2>
-          </div>
-          <p className="section-desc">{ourWorksContent.description}</p>
-        </div>
-
-        <div className="portfolio-container">
-          {ourWorksContent.projects.map((project, idx) => (
-            <div className="portfolio-card" key={idx}>
-              <div
-                className="portfolio-image"
-                style={{ backgroundImage: `url(${getPortfolioImage(project.imageName)})` }}
-              />
-              <div className="portfolio-meta">
-                <span className="portfolio-subtitle">{project.subtitle}</span>
-                <h3 className="portfolio-title">{project.title}</h3>
-              </div>
+        <div className="portfolio-slider-container">
+          <div className="portfolio-info-card">
+            <span className="portfolio-info-subheading">{ourWorksContent.subheading}</span>
+            <h2 className="portfolio-info-title">{ourWorksContent.heading}</h2>
+            <p className="portfolio-info-desc">{ourWorksContent.description}</p>
+            
+            <div className="portfolio-arrows">
+              <button className="portfolio-arrow-btn prev" onClick={prevProject} aria-label="Previous Project">
+                <svg width="17" height="29" viewBox="0 0 17 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14.5 2.5L2.5 14.5L14.5 26.5" stroke="#35EBAF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+              <button className="portfolio-arrow-btn next" onClick={nextProject} aria-label="Next Project">
+                <svg width="17" height="29" viewBox="0 0 17 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.5 2.5L14.5 14.5L2.5 26.5" stroke="#38CBFB" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
             </div>
-          ))}
+            
+            <a href="#portfolio" className="portfolio-view-all-link">
+              View Full Portfolio
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#35EDAD" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+
+          <div className="portfolio-deck-wrapper">
+            <div className="portfolio-deck-cards">
+              {ourWorksContent.projects.map((project, idx) => {
+                // Calculate position relative to active idx
+                const totalProjects = ourWorksContent.projects.length;
+                const relativeIdx = (idx - activeProjectIdx + totalProjects) % totalProjects;
+                
+                let cardClass = "portfolio-deck-card";
+                if (relativeIdx === 0) cardClass += " active";
+                else if (relativeIdx === 1) cardClass += " next-1";
+                else if (relativeIdx === 2) cardClass += " next-2";
+                else cardClass += " hidden";
+                
+                return (
+                  <div className={cardClass} key={idx} style={{ zIndex: totalProjects - relativeIdx }}>
+                    <div 
+                      className="portfolio-deck-image"
+                      style={{ backgroundImage: `url(${getPortfolioImage(project.imageName)})` }}
+                    />
+                    <div className="portfolio-deck-overlay">
+                      <div className="portfolio-deck-meta">
+                        <span className="portfolio-deck-date">{project.date}</span>
+                        <h3 className="portfolio-deck-title">{project.title}</h3>
+                        <div className="portfolio-deck-tags">
+                          {project.tags.map((tag, tagIdx) => (
+                            <span className="portfolio-deck-tag" key={tagIdx}>{tag}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="portfolio-dots">
+              {ourWorksContent.projects.map((_, idx) => (
+                <button 
+                  className={`portfolio-dot ${idx === activeProjectIdx ? 'active' : ''}`} 
+                  key={idx} 
+                  onClick={() => setActiveProjectIdx(idx)}
+                  aria-label={`Go to slide ${idx + 1}`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -383,31 +476,29 @@ function App() {
             <div className="not-fit-list">
               {fitContent.items.map((item, idx) => (
                 <div className="not-fit-item" key={idx}>
-                  <h4 className="not-fit-title">{item.title}</h4>
-                  <p className="not-fit-desc">{item.description}</p>
+                  <div className="not-fit-icon">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1.5 1.5L12.5 12.5M1.5 12.5L12.5 1.5" stroke="#FF5A5A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="not-fit-title">{item.title}</h4>
+                    <p className="not-fit-desc">{item.description}</p>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="raise-box">
-            <span className="section-subheading">{fitContent.engagementBox.subheading}</span>
-            <h3>{fitContent.engagementBox.title}</h3>
-            <h4>{fitContent.engagementBox.subtitle}</h4>
-            <p>{fitContent.engagementBox.description}</p>
-
-            <div className="raise-points">
-              {fitContent.engagementBox.points.map((pt, idx) => (
-                <div className="raise-point-item" key={idx}>
-                  <span className="raise-point-title">{pt.title}</span>
-                  <span className="raise-point-desc">{pt.desc}</span>
-                </div>
-              ))}
-            </div>
-
-            <button className="raise-btn">
+            <h3 className="raise-title">{fitContent.engagementBox.title}</h3>
+            <p className="raise-desc">{fitContent.engagementBox.description}</p>
+            <a href="#talk" className="raise-link">
               {fitContent.engagementBox.buttonText}
-            </button>
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 7H17M17 7L11 1M17 7L11 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
           </div>
         </div>
       </section>
@@ -415,16 +506,21 @@ function App() {
       {/* Section 9: Pricing */}
       <section className="section" id="pricing">
         <span className="section-subheading">{pricingContent.subheading}</span>
-        <h2 className="section-title" style={{ textAlign: 'center', maxWidth: '800px', marginBottom: '16px' }}>
+        <h2 className="section-title" style={{ textAlign: 'center', marginBottom: '20px' }}>
           {pricingContent.heading}
         </h2>
-        <p className="section-desc" style={{ textAlign: 'center', maxWidth: '600px', marginBottom: '60px' }}>
-          {pricingContent.notice}
+        <p className="pricing-subtitle-desc">
+          {pricingContent.description}
         </p>
+
+        <div className="pricing-notice-box">
+          {pricingContent.notice}
+        </div>
 
         <div className="pricing-grid">
           {pricingContent.tiers.map((tier, idx) => (
             <div className={`pricing-card ${tier.isFeatured ? 'featured' : ''}`} key={idx}>
+              {tier.isFeatured && <div className="popular-badge">POPULAR</div>}
               <div>
                 <h3 className="pricing-name">{tier.name}</h3>
                 <div className="pricing-price-box">
@@ -451,7 +547,7 @@ function App() {
       </section>
 
       {/* Section 10: What to Expect */}
-      <section className="section">
+      <section className="section" id="expect">
         <h2 className="section-title" style={{ textAlign: 'center', marginBottom: '60px' }}>
           {whatToExpectContent.title}
         </h2>
@@ -459,11 +555,45 @@ function App() {
         <div className="expect-grid">
           {whatToExpectContent.items.map((item, idx) => (
             <div className="expect-card" key={idx}>
-              <span className="expect-num">0{item.number}</span>
-              <h3 className="expect-title">{item.title}</h3>
+              <div className="expect-header">
+                <div className="expect-icon">
+                  <img src={getExpectIcon(idx)} alt="" className="expect-icon-img" />
+                </div>
+                <h3 className="expect-title">{item.title}</h3>
+              </div>
               <p className="expect-desc">{item.desc}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Section 10.5: Specialized Engagement */}
+      <section className="section" id="specialized">
+        <div className="specialized-container">
+          <div className="specialized-left">
+            <span className="specialized-tag">{specializedEngagementContent.tag}</span>
+            <h2 className="specialized-title">{specializedEngagementContent.heading}</h2>
+            <div className="specialized-quote-box">
+              <p className="specialized-quote-text">{specializedEngagementContent.subheading}</p>
+            </div>
+            <p className="specialized-desc">{specializedEngagementContent.description}</p>
+            <button className="specialized-btn">
+              {specializedEngagementContent.buttonText}
+            </button>
+          </div>
+          <div className="specialized-right">
+            {specializedEngagementContent.items.map((item, idx) => (
+              <div className="specialized-card" key={idx}>
+                <div className="specialized-card-icon-box">
+                  <img src={getSpecializedIcon(idx)} alt="" className="specialized-card-icon" />
+                </div>
+                <div className="specialized-card-info">
+                  <h3 className="specialized-card-title">{item.title}</h3>
+                  <p className="specialized-card-desc">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -482,6 +612,7 @@ function App() {
             <div className="insight-card" key={idx}>
               <span className="insight-category">{article.category}</span>
               <h3 className="insight-title">{article.title}</h3>
+              <p className="insight-desc">{article.desc}</p>
               <a href={article.link} className="insight-link">
                 Read Article
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -498,17 +629,28 @@ function App() {
       <div className="footer-cta-card">
         <h2 className="footer-cta-title">{footerContent.cta.heading}</h2>
         <p className="footer-cta-desc">{footerContent.cta.description}</p>
-        <button className="footer-cta-btn">{footerContent.cta.buttonText}</button>
         <span className="footer-cta-notice">{footerContent.cta.notice}</span>
+        <button className="footer-cta-btn">{footerContent.cta.buttonText}</button>
       </div>
 
       {/* Footer */}
       <footer className="footer">
         <div className="footer-brand">
           <div className="footer-brand-logo">
-            <img src={logoIcon} alt="Acacia Logo" className="footer-logo-img" />
+            <span className="footer-logo-text">{footerContent.logoText}</span>
           </div>
           <p className="footer-brand-desc">{footerContent.desc}</p>
+          <div className="footer-socials">
+            <a href="#" className="footer-social-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </a>
+            <a href="#" className="footer-social-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </a>
+            <a href="#" className="footer-social-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </a>
+          </div>
         </div>
 
         <div>
@@ -526,15 +668,27 @@ function App() {
 
         <div>
           <h4 className="footer-col-title">{footerContent.navCol2.title}</h4>
-          <p className="footer-contact-text">{footerContent.navCol2.desc}</p>
-          <a href={`mailto:${footerContent.navCol2.email}`} className="footer-email">
-            {footerContent.navCol2.email}
-          </a>
+          <ul className="footer-links-list">
+            {footerContent.navCol2.links.map((link, idx) => (
+              <li key={idx}>
+                <a href={link.href} className="footer-link">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div>
-          <h4 className="footer-col-title">{footerContent.location.title}</h4>
-          <p className="footer-location-text">{footerContent.location.text}</p>
+        <div className="footer-contact-card">
+          <h4 className="footer-contact-card-title">{footerContent.card.title}</h4>
+          <p className="footer-contact-card-desc">{footerContent.card.desc}</p>
+          <a href={footerContent.card.linkHref} className="footer-contact-card-link">
+            {footerContent.card.linkText}
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
         </div>
       </footer>
 
@@ -542,8 +696,8 @@ function App() {
       <div className="footer-bottom">
         <span>{footerContent.copyright}</span>
         <div className="footer-bottom-links">
-          <a href="#" className="footer-link">{footerContent.terms}</a>
           <a href="#" className="footer-link">{footerContent.privacy}</a>
+          <a href="#" className="footer-link">{footerContent.terms}</a>
         </div>
       </div>
     </div>
